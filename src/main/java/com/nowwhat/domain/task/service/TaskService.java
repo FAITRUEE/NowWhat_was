@@ -152,6 +152,10 @@ public class TaskService {
         Task task = getAccessibleTask(userId, taskId);
         Long targetUserId = assigneeUserId != null ? assigneeUserId : userId;
         Long teamId = task.getTeamId();
+        if (teamId == null && !targetUserId.equals(userId)) {
+            // 개인 할 일은 넘길 대상이 없다: 남의 목록에 원치 않는 할 일이 생기는 것을 막는다
+            throw new CustomException(ErrorCode.INVALID_INPUT);
+        }
         if (teamId != null && !teamMemberRepository.existsByTeamIdAndUserId(teamId, targetUserId)) {
             throw new CustomException(ErrorCode.INVALID_INPUT);
         }
