@@ -9,7 +9,7 @@
 ![Spring Security](https://img.shields.io/badge/Spring_Security_+_JWT-6DB33F?style=flat-square&logo=springsecurity&logoColor=white)
 ![H2](https://img.shields.io/badge/JPA_·_H2-1E4E8C?style=flat-square)
 ![Ollama](https://img.shields.io/badge/Ollama_·_EXAONE_3.5-000000?style=flat-square&logo=ollama&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-51_passing-2E7D32?style=flat-square)
+![Tests](https://img.shields.io/badge/tests-52_passing-2E7D32?style=flat-square)
 
 [프론트엔드 저장소 (NowWhat_web)](https://github.com/FAITRUEE/NowWhat_web) · 1인 풀스택 · 2026 여름 영남대 생성형 AI 서비스 플랫폼 활용 교육
 
@@ -32,7 +32,7 @@
 | 응답 형식 깨짐 대비 | Ollama JSON 모드로 받아 파싱하고, 역할 추천 분배는 응답의 업무 ID가 실제 후보와 맞는지까지 검사한 뒤 반영 |
 | 권한은 역할별로 | 칸반 상태 변경은 팀원 누구나, 내용 수정·삭제는 담당자만 — 기존 개인 업무 권한 체크를 재사용 |
 | 인증 실패는 401로 | 토큰이 없거나 만료되면 401을 돌려줘, 프론트가 받아서 로그인 화면으로 보냄 (권한 없음은 403) |
-| 테스트는 실 DB와 분리 | 인메모리 H2로 51개 테스트 — `bootRun`이 떠 있어도 항상 통과 |
+| 테스트는 실 DB와 분리 | 인메모리 H2로 52개 테스트 — `bootRun`이 떠 있어도 항상 통과 |
 
 <br>
 
@@ -133,7 +133,7 @@ score = w1 * urgency_score + w2 * importance_score + w3 * effort_score
 ./gradlew test           # 테스트만 실행
 ```
 
-단위 테스트(`PriorityScoreCalculatorTest`, `TaskRerankServiceTest`, `TeamAssignmentServiceTest`) + 컨트롤러별 MockMvc 통합 테스트(회원가입/로그인, 할 일 CRUD/완료/이력, 가중치, 팀 생성/멤버/업무/그룹화/재배정, CORS, 인증 없는 요청 401 등) 51개가 있습니다. 테스트는 `src/test/resources/application.yml`로 별도 인메모리 H2(`jdbc:h2:mem:nowwhat-test`)를 써서 위의 파일 기반 dev DB와 완전히 격리되어 있습니다 — `bootRun`이 떠 있어도 `./gradlew test`가 파일 락 충돌 없이 항상 통과합니다.
+단위 테스트(`PriorityScoreCalculatorTest`, `TaskRerankServiceTest`, `TeamAssignmentServiceTest`) + 컨트롤러별 MockMvc 통합 테스트(회원가입/로그인, 할 일 CRUD/완료/이력, 가중치, 팀 생성/멤버/업무/그룹화/재배정, CORS, 인증 없는 요청 401, 개인 할 일 재배정 차단 등) 52개가 있습니다. 테스트는 `src/test/resources/application.yml`로 별도 인메모리 H2(`jdbc:h2:mem:nowwhat-test`)를 써서 위의 파일 기반 dev DB와 완전히 격리되어 있습니다 — `bootRun`이 떠 있어도 `./gradlew test`가 파일 락 충돌 없이 항상 통과합니다.
 
 ## 프로젝트 구조
 

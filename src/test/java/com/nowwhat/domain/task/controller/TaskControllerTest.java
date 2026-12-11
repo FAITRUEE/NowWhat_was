@@ -213,6 +213,32 @@ class TaskControllerTest {
     }
 
     @Test
+    void reassign_personalTask_toAnotherUser_isRejected() throws Exception {
+        long taskId = createTask("개인 할 일", LocalDateTime.now().plusDays(1), 3, 30);
+
+        // 팀과 상관없는 다른 사용자 (signup 응답의 id를 그대로 사용)
+        String strangerEmail = "stranger-" + System.nanoTime() + "@example.com";
+        String signup = mockMvc.perform(post("/api/auth/signup")
+                        .contentType("application/json")
+                        .content("{\"email\":\"" + strangerEmail + "\",\"password\":\"password123\"}"))
+                .andExpect(status().isCreated())
+                .andReturn().getResponse().getContentAsString();
+        long strangerId = objectMapper.readTree(signup).get("id").asLong();
+
+        // 개인 할 일을 남에게 넘기면 그 사람 목록에 원치 않는 할 일이 생기므로 막아야 한다
+        mockMvc.perform(patch("/api/tasks/" + taskId + "/reassign")
+                        .header("Authorization", "Bearer " + token)
+                        .contentType("application/json")
+                        .content("{\"assigneeUserId\":" + strangerId + "}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("INVALID_INPUT"));
+
+        // 담당자는 그대로 나
+        mockMvc.perform(get("/api/tasks/" + taskId).header("Authorization", "Bearer " + token))
+                .andExpect(status().isOk());
+    }
+
+    @Test
     void calendar_withoutAuthHeader_returns401() throws Exception {
         LocalDate from = LocalDate.now();
         LocalDate to = LocalDate.now().plusDays(7);
